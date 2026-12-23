@@ -18,6 +18,10 @@ const headers = [
   "usd_month",
   "checked_at",
   "link",
+  "first_invoice_usd",
+  "first_invoice_estimated",
+  "total_committed_usd",
+  "paid_through_months",
 ];
 const quote = (value) => `"${String(value ?? "").replaceAll('"', '""')}"`;
 const csv = rows.map(({ apps, offer, ...row }) => {

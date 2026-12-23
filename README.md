@@ -110,7 +110,7 @@ curl -fsS https://whatcanihost.com/mcp \
 | `get_app` | Project links, requirements, workload tested, peak memory and estimate where available. | `{"slug":"immich"}` |
 | `find_alternatives` | Self-hosted replacements for a service and practical migration checks. | `{"service":"Google Photos"}` |
 | `size_stack` | Combined vCPU, RAM, disk space and a link that opens the stack in the planner. | `{"apps":"linkding,freshrss","files_gb":50}` |
-| `find_plans` | Up to five verified VPS offers ranked by value, including billing terms, price dates and plan links. | `{"apps":"nextcloud","files_gb":100}` |
+| `find_plans` | Up to five verified VPS offers ranked by value, including first invoices, total commitments, billing terms, price dates and plan links. | `{"apps":"nextcloud","files_gb":100}` |
 | `hosting_costs` | Example workloads and the lowest verified price found for each, with methodology. | `{}` |
 
 ---
@@ -136,7 +136,9 @@ Use `offset` and `limit` (1–25, default 10) to page through search results. St
 
 [The CSV snapshot](data/hosting-costs.csv) covers a three-app server, a document archive, a personal cloud and three sizes of photo library. Compare the `files_gb` and `disk_gb` columns to see how much disk space the software and system add to the files themselves.
 
-Prices are in USD per month averaged over 24 months. `term_months` gives the billing term and `checked_at` records when the offer was checked. The [live report](https://whatcanihost.com/hosting-costs) explains how the plans are selected. Run `node refresh-data.mjs` to refresh a local copy of the CSV.
+`usd_month` is the monthly average over 24 months. `first_invoice_usd` is the upfront payment. If `first_invoice_estimated` is true the amount comes from the advertised list rate. `total_committed_usd` includes the first invoice and full terms renewed within 24 months. `paid_through_months` shows their coverage. For example, 36 months at US$9.99 requires US$359.64 up front. Amounts include known setup fees and exclude taxes. Missing renewal rates default to the initial rate. Unknown invoice amounts are null.
+
+`term_months` gives the billing term and `checked_at` records when the offer was checked. The [live report](https://whatcanihost.com/hosting-costs) explains how the plans are selected. Run `node refresh-data.mjs` to refresh a local copy of the CSV.
 
 ## Usage Guidelines for AI Assistants
 

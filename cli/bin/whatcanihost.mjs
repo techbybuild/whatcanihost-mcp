@@ -84,10 +84,15 @@ function argumentsFor(argv) {
 
 const size = (s) => (s ? `${s.vcpu} vCPU · ${s.ram_gb} GB RAM · ${s.disk_gb} GB disk` : "Needs custom sizing");
 const app = (a) => `${a.name} [${a.slug}]  ${size(a.server)}\n  ${a.summary}\n  ${a.url}`;
-const offer = (p) =>
-  p
-    ? `${p.provider} ${p.plan} · US$${p.usd_month.toFixed(2)}/mo · ${p.term_months}-month term · checked ${p.checked_at?.slice(0, 10) ?? "date unavailable"}\n  ${p.link}`
-    : "No verified offer";
+function offer(p) {
+  if (!p) return "No verified offer";
+  const term = p.term_months ? `${p.term_months}-month term` : "Term unknown";
+  const invoice =
+    p.first_invoice_usd == null || p.total_committed_usd == null
+      ? "Invoice and commitment unavailable"
+      : `${p.first_invoice_estimated ? "Estimated first invoice" : "First invoice"} US$${p.first_invoice_usd.toFixed(2)} · Total committed US$${p.total_committed_usd.toFixed(2)} for ${p.paid_through_months} months`;
+  return `${p.provider} ${p.plan} · US$${p.usd_month.toFixed(2)}/mo · ${term} · checked ${p.checked_at?.slice(0, 10) ?? "date unavailable"}\n  ${invoice}\n  ${p.link}`;
+}
 const priceNote = "USD per month averaged over 24 months · VPS Scouter (https://vpsscouter.com/data) · CC BY 4.0";
 function render(command, d) {
   switch (command) {

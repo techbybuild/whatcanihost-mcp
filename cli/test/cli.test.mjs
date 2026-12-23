@@ -42,3 +42,24 @@ test("invalid options and HTTP failures stay on stderr", () => {
     assert.ok(result.stderr);
   }
 });
+test("shows full prepaid invoices", () => {
+  const server = { vcpu: 4, ram_gb: 8, disk_gb: 117 };
+  const result = run(["plans", "immich"], {
+    apps: ["immich"],
+    files_gb: 0,
+    server,
+    needs_input: [],
+    plans: [
+      {
+        ...server,
+        term_months: 36,
+        usd_month: 9.99,
+        first_invoice_estimated: true,
+        first_invoice_usd: 359.64,
+        total_committed_usd: 359.64,
+        paid_through_months: 36,
+      },
+    ],
+  });
+  assert.match(result.stdout, /Estimated first invoice US\$359.64 · Total committed US\$359.64 for 36 months/);
+});

@@ -40,7 +40,7 @@ For a client that launches a local command, add this configuration.
 | `find_plans` | Compare VPS offers for Nextcloud with 100 GB of files. |
 | `hosting_costs` | How does the price change when my photo library grows from 100 GB to 650 GB? |
 
-Use the returned planner link if an app needs custom sizing. Cite price dates, billing terms and the 24-month USD average.
+Use the returned planner link if an app needs custom sizing. Cite price dates, billing terms, the 24-month USD average, first invoice and total committed.
 
 ## Links & open data
 

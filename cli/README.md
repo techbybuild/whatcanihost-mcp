@@ -41,7 +41,7 @@ whatcanihost plans immich --files-gb 100 --json | jq '.plans[] | [.provider, .pl
 whatcanihost costs
 ```
 
-A missing estimate produces a planner link and a list of apps that need input. Price matching waits for a complete stack. Prices are monthly averages in USD over 24 months. Check the offer date and billing term before comparing plans.
+A missing estimate produces a planner link and a list of apps that need input. Price matching waits for a complete stack. Prices show the 24-month USD average alongside the first invoice and total committed for complete billing terms. Check the offer date and billing term before comparing plans.
 
 ## Links & open data
 
