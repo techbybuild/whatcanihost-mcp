@@ -1,0 +1,13 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.techbybuild/whatcanihost-mcp",
+  "title": "What Can I Host",
+  "description": "Find self-hosted apps, size a shared server and compare VPS costs for your stack.",
+  "websiteUrl": "https://whatcanihost.com/developers",
+  "repository": {
+    "url": "https://github.com/techbybuild/whatcanihost-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [{ "type": "streamable-http", "url": "https://whatcanihost.com/mcp" }]
+}

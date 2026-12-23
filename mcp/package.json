@@ -1,0 +1,45 @@
+{
+  "name": "@whatcanihost/mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "MCP stdio bridge for What Can I Host. Find self-hosted apps, size a stack and compare VPS costs.",
+  "keywords": [
+    "whatcanihost",
+    "self-hosted",
+    "self-hosting",
+    "homelab",
+    "vps",
+    "server-sizing",
+    "mcp",
+    "model-context-protocol",
+    "mcp-server"
+  ],
+  "homepage": "https://whatcanihost.com/developers",
+  "bugs": {
+    "url": "https://github.com/techbybuild/whatcanihost-mcp/issues",
+    "email": "mail@techbybuild.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/techbybuild/whatcanihost-mcp.git",
+    "directory": "mcp"
+  },
+  "license": "MIT",
+  "author": "Tech by Build <mail@techbybuild.com> (https://techbybuild.com)",
+  "bin": {
+    "whatcanihost-mcp": "bin/whatcanihost-mcp.mjs"
+  },
+  "files": [
+    "bin"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

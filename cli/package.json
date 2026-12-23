@@ -1,0 +1,44 @@
+{
+  "name": "@whatcanihost/cli",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Find self-hosted alternatives, check what fits your hardware and compare VPS plans from your terminal.",
+  "keywords": [
+    "whatcanihost",
+    "self-hosted",
+    "self-hosting",
+    "homelab",
+    "vps",
+    "server-sizing",
+    "cli",
+    "cli-tool"
+  ],
+  "homepage": "https://whatcanihost.com/developers",
+  "bugs": {
+    "url": "https://github.com/techbybuild/whatcanihost-mcp/issues",
+    "email": "mail@techbybuild.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/techbybuild/whatcanihost-mcp.git",
+    "directory": "cli"
+  },
+  "license": "MIT",
+  "author": "Tech by Build <mail@techbybuild.com> (https://techbybuild.com)",
+  "bin": {
+    "whatcanihost": "bin/whatcanihost.mjs"
+  },
+  "files": [
+    "bin"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
